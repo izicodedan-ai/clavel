@@ -12,12 +12,11 @@
  <link rel="stylesheet" href="css/index.css">
 <body>
 
-<div>
-  
+    <div>
         <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
-
+        <h1> </h1>
         <style>
-        .typewriter {
+          .typewriter {
             font-family: 'Great Vibes', cursive;
             font-size: 50px;
             color: #ff66b3;
@@ -28,23 +27,81 @@
             border-right: 3px solid #ff66b3;
             width: 0;
             animation: typing 4s steps(30) forwards, blink 0.7s infinite;
-        }
-
-        @keyframes typing {
+          }
+      
+          .typewriter-phrases {
+            font-family: Arial, Helvetica, sans-serif, Charcoal, sans-serif;
+            font-size: clamp(20px, 4vw, 36px);
+            color: #f3f3f1;
+            text-align: center;
+            margin-top: 40px;
+            overflow: visible; 
+            white-space: nowrap;
+            max-width: 90%; /* que no se salga en móviles */
+            word-wrap: break-word; /* romper palabras largas si es necesario */
+            width: 0;
+            animation: typing-phrases 4s steps(30) forwards, blink-phrases 0.7s infinite;
+          }
+      
+          @keyframes typing {
             from { width: 0; }
             to { width: 350px; } /* Ajusta según el tamaño del texto */
-        }
-
-        @keyframes blink {
+          }
+      
+          @keyframes blink {
             50% { border-color: transparent; }
-        }
+          }
+      
+          @keyframes typing-phrases {
+            from { width: 0; }
+            to { width: 700px; } /* Ajusta según el tamaño del texto */
+          }
+      
+          @keyframes blink-phrases {
+            50% { border-color: transparent; }
+          }
+          
         </style>
-
-        <h1 class="typewriter">Aquí tienes tus flores  </h1>
-
+      
+        <h1 class="typewriter">Aquí tienes tus flores</h1>
+      
         
- 
-</div>
+      </div>
+      
+    <!-- Nuevo mensaje sarcástico -->
+<h2 id="mensajeAmiga" class="typewriter-phrases"></h2>
+
+<script>
+    window.addEventListener('load', () => {
+      const mensaje2 = document.getElementById('mensajeAmiga');
+  
+      function typeWriter(element, text, speed = 80) {
+        let i = 0;
+        element.classList.add('blink');
+        let interval = setInterval(() => {
+          const char = text.charAt(i);
+          if (char === "\n") {
+            element.innerHTML += "<br>"; // salto de línea HTML
+          } else {
+            element.innerHTML += char;
+          }
+          i++;
+          if (i >= text.length) {
+            clearInterval(interval);
+            element.classList.remove('blink');
+          }
+        }, speed);
+      }
+  
+      const texto = "Me tardé en tus flores virtuales\n es más complicado que\ntú sobreviviendo \na sus mensajes de WhatsApp de tu Ex 😂";
+  
+      // Esperar 4s para que termine el primer mensaje
+      setTimeout(() => {
+        typeWriter(mensaje2, texto);
+      }, 4000);
+    });
+  </script>
+
 
 <div id="scene">
     <img id="ramo" src="img/flores.png">
@@ -74,3 +131,5 @@
 
 <script src="js/index.js"></script>
 </html>
+
+
